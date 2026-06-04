@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class Bullet : MonoBehaviour
+{
+    public float lifeTime = 3f;
+
+    void Start()
+    {
+        Destroy(gameObject, lifeTime);
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        // Enemy Ç…ìñÇΩÇ¡ÇΩÇÁè¡Ç∑
+        if (collision.CompareTag("Enemy"))
+        {
+            Destroy(collision.gameObject); // ìGÇè¡Ç∑
+            Destroy(gameObject);           // íeÇ‡è¡Ç∑
+        }
+
+
+    }
+}
